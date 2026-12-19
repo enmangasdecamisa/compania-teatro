@@ -2,7 +2,7 @@
 // La galería se amplía agregando objetos a galeriaProducciones; no requiere modificar la lógica del carrusel.
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Camera, ChevronLeft, ChevronRight, ExternalLink, MessageCircle, Pause, Play, PlayCircle, Send } from "lucide-react";
+import { ArrowRight, Camera, ChevronLeft, ChevronRight, MessageCircle, Pause, Play, PlayCircle, Send } from "lucide-react";
 
 const obras = [
   {
@@ -368,7 +368,7 @@ export default function Obras() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-wider text-white/80 hover:text-white transition-colors"
                     >
-                      Ver en YouTube <ExternalLink className="h-3.5 w-3.5" />
+                      Ver en YouTube <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   ) : (
                     <span className="font-display text-xs uppercase tracking-wider text-white/35">
@@ -527,9 +527,9 @@ export default function Obras() {
                       <p className="font-body font-black text-white/80 text-xs leading-relaxed whitespace-pre-line">{material.descripcion}</p>
                     </div>
                   </div>
-                  {material.funciones.length > 0 && (
+                  {material.funciones?.length > 0 && (
                     <div className="mt-4 ml-14 space-y-2" aria-label="Registro de funciones">
-                      {material.funciones.map((funcion) => (
+                      {material.funciones?.map((funcion) => (
                         <div key={funcion.fecha} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-white/10 pt-2">
                           <span className="font-display text-xs uppercase tracking-wider text-theater-orange">
                             {funcion.etiqueta} · {funcion.fecha}
