@@ -229,16 +229,6 @@ const proyecto = {
       funciones: [],
       tipo: "comentarios",
     },
-    {
-      numero: "06",
-      titulo: "El Arremangue",
-      descripcion: "VUELVA MAÑANA, CADÁVER SIN TURNO\n\nEl Arremangue reúne a las y los mayores de la compañía: exactores y actrices que vuelven a escena para hacer una obra.\n\nEstrenamos en 2 funciones. Las próximas serán en 2027, con fecha a confirmar.",
-      funciones: [
-        { fecha: "2 funciones", etiqueta: "Estreno" },
-        { fecha: "2027 · fecha a confirmar", etiqueta: "Próximas" },
-      ],
-      tipo: "arremangue",
-    },
   ],
 };
 
@@ -606,17 +596,6 @@ export default function Obras() {
                       </p>
                       <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
                         Aquí vamos a sumar las fotos de cada función cuando estén disponibles.
-                      </p>
-                    </div>
-                  )}
-                  {"tipo" in material && material.tipo === "arremangue" && (
-                    <div className="mt-5 border border-dashed border-theater-orange/60 bg-theater-orange/10 p-5 text-center">
-                      <Camera className="mx-auto mb-3 h-8 w-8 text-theater-orange" aria-hidden="true" />
-                      <p className="font-display text-sm uppercase tracking-wider text-white">
-                        Material de El Arremangue en preparación
-                      </p>
-                      <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
-                        Aquí vamos a sumar el afiche, el programa de mano y las fotografías de la obra.
                       </p>
                     </div>
                   )}
