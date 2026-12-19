@@ -190,14 +190,6 @@ const proyecto = {
     { numero: "01", titulo: "Ensayos", descripcion: "Fragmentos del proceso de creación.", funciones: [] },
     {
       numero: "02",
-      titulo: "Difusión",
-      descripcion: "Noticias, afiches y convocatorias.",
-      funciones: [],
-      image: "/manus-storage/1_43707e70.png",
-      imageAlt: "Poster de Alicia Maravilla con las fechas de funciones del 17, 24 y 31 de octubre",
-    },
-    {
-      numero: "03",
       titulo: "Funciones",
       descripcion: "HISTÓRICO DE FUNCIONES\nEstreno: 17 OCT · Funciones: 24 y 31 OCT",
       funciones: [
@@ -216,14 +208,14 @@ const proyecto = {
       ],
     },
     {
-      numero: "04",
+      numero: "03",
       titulo: "Fotos de funciones",
       descripcion: "Un espacio para sumar imágenes de cada función y compartir la experiencia con la comunidad.",
       funciones: [],
       tipo: "fotos",
     },
     {
-      numero: "05",
+      numero: "04",
       titulo: "Comentarios del público",
       descripcion: "Próximamente podrás compartir qué te pasó durante la función.",
       funciones: [],
@@ -248,14 +240,6 @@ const vuelveManana = {
     },
     {
       numero: "02",
-      titulo: "Difusión",
-      descripcion: "Afiche de la obra y materiales de comunicación.",
-      funciones: [],
-      image: "/manus-storage/public/afiche-vuelva-manana_d79725eb.jpeg",
-      imageAlt: "Afiche de Vuelva mañana, cadáver sin turno con el elenco en estampillas y las funciones del 3 y 8 de diciembre",
-    },
-    {
-      numero: "03",
       titulo: "Funciones",
       descripcion: "HISTÓRICO DE FUNCIONES\n3 y 8 de diciembre · 20:30 hs",
       funciones: [
@@ -264,18 +248,25 @@ const vuelveManana = {
       ],
     },
     {
-      numero: "04",
+      numero: "03",
       titulo: "Fotos de ensayos",
       descripcion: "Un espacio para sumar imágenes del proceso de trabajo.",
       funciones: [],
       tipo: "fotos-ensayos",
     },
     {
-      numero: "05",
+      numero: "04",
       titulo: "Fotos de la obra",
       descripcion: "Un espacio para compartir escenas y momentos de las funciones.",
       funciones: [],
       tipo: "fotos-obra",
+    },
+    {
+      numero: "05",
+      titulo: "Comentarios del público",
+      descripcion: "Próximamente podrás compartir qué te pasó durante la función.",
+      funciones: [],
+      tipo: "comentarios-vuelva",
     },
   ],
 };
@@ -303,6 +294,10 @@ export default function Obras() {
   const [comentarioTexto, setComentarioTexto] = useState("");
   const [comentarios, setComentarios] = useState<Array<{ nombre: string; texto: string }>>([]);
   const [comentarioEnviado, setComentarioEnviado] = useState(false);
+  const [vuelveComentarioNombre, setVuelveComentarioNombre] = useState("");
+  const [vuelveComentarioTexto, setVuelveComentarioTexto] = useState("");
+  const [vuelveComentarios, setVuelveComentarios] = useState<Array<{ nombre: string; texto: string }>>([]);
+  const [vuelveComentarioEnviado, setVuelveComentarioEnviado] = useState(false);
   const galeriaActiva = galeriaProducciones[galeriaIndex];
   const galeriaEnReproduccion = !manualPause && !isHoveringGallery && !isFocusedGallery;
 
@@ -332,6 +327,18 @@ export default function Obras() {
     setComentarioNombre("");
     setComentarioTexto("");
     setComentarioEnviado(true);
+  };
+
+  const publicarComentarioVuelva = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!vuelveComentarioNombre.trim() || !vuelveComentarioTexto.trim()) return;
+    setVuelveComentarios((actuales) => [
+      ...actuales,
+      { nombre: vuelveComentarioNombre.trim(), texto: vuelveComentarioTexto.trim() },
+    ]);
+    setVuelveComentarioNombre("");
+    setVuelveComentarioTexto("");
+    setVuelveComentarioEnviado(true);
   };
 
   return (
@@ -533,6 +540,16 @@ export default function Obras() {
         <div id="proyecto" className="reveal mt-20 relative bg-gradient-to-r from-theater-teal/25 via-theater-dark to-theater-orange/15 border border-white/10 p-8 md:p-12 overflow-hidden" data-stagger="5">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
             <div>
+              <figure className="mb-8 overflow-hidden border border-white/10 bg-black/30">
+                <img
+                  src="/manus-storage/1_43707e70.png"
+                  alt="Afiche de Alicia Maravilla con las fechas de funciones del 17, 24 y 31 de octubre"
+                  className="mx-auto max-h-[520px] w-full object-contain"
+                />
+                <figcaption className="px-3 py-2 font-body text-[11px] text-white/50">
+                  Afiche de Alicia Maravilla
+                </figcaption>
+              </figure>
               <p className="font-display text-theater-orange text-sm uppercase tracking-[0.3em] mb-4">
                 Proyecto del año {proyecto.año}
               </p>
@@ -575,18 +592,6 @@ export default function Obras() {
                         </div>
                       ))}
                     </div>
-                  )}
-                  {"image" in material && material.image && (
-                    <figure className="mt-5 overflow-hidden border border-white/10 bg-black/30">
-                      <img
-                        src={material.image}
-                        alt={material.imageAlt}
-                        className="mx-auto max-h-[520px] w-full object-contain"
-                      />
-                      <figcaption className="px-3 py-2 font-body text-[11px] text-white/50">
-                        Material de difusión · Alicia Maravilla
-                      </figcaption>
-                    </figure>
                   )}
                   {"tipo" in material && material.tipo === "fotos" && (
                     <div className="mt-5 border border-dashed border-theater-teal/60 bg-theater-teal/10 p-5 text-center">
@@ -668,6 +673,16 @@ export default function Obras() {
         <div id="vuelva-manana" className="reveal mt-12 relative bg-gradient-to-r from-theater-orange/20 via-theater-dark to-theater-red/15 border border-white/10 p-8 md:p-12 overflow-hidden" data-stagger="6">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
             <div>
+              <figure className="mb-8 overflow-hidden border border-white/10 bg-black/30">
+                <img
+                  src="/manus-storage/public/afiche-vuelva-manana_d79725eb.jpeg"
+                  alt="Afiche de Vuelva mañana, cadáver sin turno con las funciones del 3 y 8 de diciembre"
+                  className="mx-auto max-h-[520px] w-full object-contain"
+                />
+                <figcaption className="px-3 py-2 font-body text-[11px] text-white/50">
+                  Afiche de Vuelva mañana, cadáver sin turno
+                </figcaption>
+              </figure>
               <p className="font-display text-theater-orange text-sm uppercase tracking-[0.3em] mb-4">
                 Proyecto 2026 · El Arremangue
               </p>
@@ -705,18 +720,6 @@ export default function Obras() {
                       ))}
                     </div>
                   )}
-                  {"image" in material && material.image && (
-                    <figure className="mt-5 overflow-hidden border border-white/10 bg-black/30">
-                      <img
-                        src={material.image}
-                        alt={material.imageAlt}
-                        className="mx-auto max-h-[520px] w-full object-contain"
-                      />
-                      <figcaption className="px-3 py-2 font-body text-[11px] text-white/50">
-                        Material de difusión · Vuelva mañana, cadáver sin turno
-                      </figcaption>
-                    </figure>
-                  )}
                   {"tipo" in material && (material.tipo === "ensayos" || material.tipo === "fotos-ensayos") && (
                     <div className="mt-5 border border-dashed border-theater-teal/60 bg-theater-teal/10 p-5 text-center">
                       <Camera className="mx-auto mb-3 h-8 w-8 text-theater-teal" aria-hidden="true" />
@@ -737,6 +740,60 @@ export default function Obras() {
                       <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
                         Aquí vamos a compartir escenas y momentos de las funciones.
                       </p>
+                    </div>
+                  )}
+                  {"tipo" in material && material.tipo === "comentarios-vuelva" && (
+                    <div className="mt-5 border border-white/10 bg-black/20 p-4">
+                      <div className="mb-4 flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4 text-theater-orange" aria-hidden="true" />
+                        <p className="font-display text-xs uppercase tracking-wider text-theater-orange">
+                          Compartí tu experiencia
+                        </p>
+                      </div>
+                      <form onSubmit={publicarComentarioVuelva} className="space-y-3">
+                        <label className="sr-only" htmlFor="vuelve-comentario-nombre">Tu nombre</label>
+                        <input
+                          id="vuelve-comentario-nombre"
+                          value={vuelveComentarioNombre}
+                          onChange={(event) => setVuelveComentarioNombre(event.target.value)}
+                          placeholder="Tu nombre"
+                          className="w-full border border-white/15 bg-white/5 px-3 py-2 font-body text-sm text-white placeholder:text-white/40 focus:border-theater-orange focus:outline-none"
+                          required
+                        />
+                        <label className="sr-only" htmlFor="vuelve-comentario-texto">Tu comentario</label>
+                        <textarea
+                          id="vuelve-comentario-texto"
+                          value={vuelveComentarioTexto}
+                          onChange={(event) => setVuelveComentarioTexto(event.target.value)}
+                          placeholder="¿Qué te pasó durante la función?"
+                          rows={3}
+                          className="w-full resize-y border border-white/15 bg-white/5 px-3 py-2 font-body text-sm text-white placeholder:text-white/40 focus:border-theater-orange focus:outline-none"
+                          required
+                        />
+                        <button
+                          type="submit"
+                          className="inline-flex items-center gap-2 bg-theater-orange px-4 py-2 font-display text-xs uppercase tracking-wider text-theater-black transition-transform hover:-translate-y-0.5"
+                        >
+                          Dejar comentario <Send className="h-3.5 w-3.5" />
+                        </button>
+                      </form>
+                      {vuelveComentarioEnviado && (
+                        <p className="mt-3 font-body text-xs text-theater-orange" role="status">
+                          Gracias. Tu comentario quedó visible en esta sesión.
+                        </p>
+                      )}
+                      {vuelveComentarios.length > 0 && (
+                        <div className="mt-4 space-y-2 border-t border-white/10 pt-4" aria-label="Comentarios agregados de Vuelva mañana">
+                          {vuelveComentarios.map((comentario, index) => (
+                            <blockquote key={`${comentario.nombre}-${index}`} className="border-l-2 border-theater-orange/70 pl-3">
+                              <p className="font-body text-sm leading-relaxed text-white/75">“{comentario.texto}”</p>
+                              <cite className="mt-1 block font-display text-[10px] uppercase tracking-wider text-white/45 not-italic">
+                                {comentario.nombre}
+                              </cite>
+                            </blockquote>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
