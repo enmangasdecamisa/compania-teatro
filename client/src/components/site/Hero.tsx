@@ -17,7 +17,7 @@ const slides = [
     href: "#formacion",
   },
   {
-    image: "/manus-storage/encabezadowebalicia_8147bae9.png",
+    image: "/manus-storage/public/DSC_3670_9e65216c.webp",
     title: "Alicia\nMaravilla",
     subtitle: "Producción 2026 — Alicia adolescente en el conurbano",
     cta: "Ver producción actual",
