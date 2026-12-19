@@ -125,7 +125,7 @@ const galeriaProducciones = [
   {
     numero: "09",
     titulo: "Archivo visual 09",
-    etiqueta: "Producción por identificar",
+    etiqueta: "Los que aman no mueren jamás. Orquesta de Garage",
     descripcion: "Una escena de archivo que suma nuevas capas a la memoria de la compañía.",
     image: "/manus-storage/01-DSCN0032_d7da9bf6.webp",
     alt: "Escena teatral de archivo con intérpretes jóvenes y composición escénica colorida",

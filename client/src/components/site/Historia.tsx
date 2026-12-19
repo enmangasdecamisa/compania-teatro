@@ -70,7 +70,7 @@ const timeline = [
   },
   {
     año: "2026",
-    titulo: "ALICIA MARAVILLA · EL ARREMANGUE",
+    titulo: "ALICIA MARAVILLA · VUELVA MAÑANA",
     subtexto: "Alicia adolescente en el oeste bonaerense y el regreso a escena de exactores y actrices de la compañía.",
     color: "red",
   },
