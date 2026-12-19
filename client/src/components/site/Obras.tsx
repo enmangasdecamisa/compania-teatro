@@ -242,6 +242,54 @@ const proyecto = {
   ],
 };
 
+const vuelveManana = {
+  año: "2026",
+  titulo: "Vuelva mañana",
+  subtitulo: "Cadáver sin turno",
+  descripcion:
+    "En una oficina municipal del conurbano, un empleado y una fila desesperada de vecinos presencian un crimen justo cuando un auditor del ministerio llega para una inspección. Con las puertas cerradas y un cadáver en la oficina, el neurótico inspector Bermúdez deberá resolver el caso mientras la encargada de la delegación intenta ocultar el desastre. Una comedia ácida con música en vivo inmersa en el grotesco criollo.",
+  materiales: [
+    {
+      numero: "01",
+      titulo: "Ensayos",
+      descripcion: "Imágenes del proceso de creación y montaje.",
+      funciones: [],
+      tipo: "ensayos",
+    },
+    {
+      numero: "02",
+      titulo: "Difusión",
+      descripcion: "Afiche de la obra y materiales de comunicación.",
+      funciones: [],
+      image: "/manus-storage/public/afiche-vuelva-manana_d79725eb.jpeg",
+      imageAlt: "Afiche de Vuelva mañana, cadáver sin turno con el elenco en estampillas y las funciones del 3 y 8 de diciembre",
+    },
+    {
+      numero: "03",
+      titulo: "Funciones",
+      descripcion: "HISTÓRICO DE FUNCIONES\n3 y 8 de diciembre · 20:30 hs",
+      funciones: [
+        { fecha: "3 DIC", etiqueta: "Función" },
+        { fecha: "8 DIC", etiqueta: "Función" },
+      ],
+    },
+    {
+      numero: "04",
+      titulo: "Fotos de ensayos",
+      descripcion: "Un espacio para sumar imágenes del proceso de trabajo.",
+      funciones: [],
+      tipo: "fotos-ensayos",
+    },
+    {
+      numero: "05",
+      titulo: "Fotos de la obra",
+      descripcion: "Un espacio para compartir escenas y momentos de las funciones.",
+      funciones: [],
+      tipo: "fotos-obra",
+    },
+  ],
+};
+
 const accentMap: Record<string, { text: string; line: string; button: string }> = {
   red: { text: "text-theater-red", line: "bg-theater-red", button: "hover:border-theater-red" },
   teal: { text: "text-theater-teal", line: "bg-theater-teal", button: "hover:border-theater-teal" },
@@ -634,6 +682,86 @@ export default function Obras() {
                   Este espacio queda preparado para integrar una ticketera online en futuras producciones. Cuando estén disponibles los enlaces de venta, cada función podrá dirigir directamente a su plataforma de entradas.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="vuelva-manana" className="reveal mt-12 relative bg-gradient-to-r from-theater-orange/20 via-theater-dark to-theater-red/15 border border-white/10 p-8 md:p-12 overflow-hidden" data-stagger="6">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+            <div>
+              <p className="font-display text-theater-orange text-sm uppercase tracking-[0.3em] mb-4">
+                Proyecto 2026 · El Arremangue
+              </p>
+              <h3 className="font-display font-bold text-4xl md:text-5xl uppercase leading-none mb-4">
+                {vuelveManana.titulo}
+              </h3>
+              <p className="font-serif-theater italic text-theater-orange text-xl md:text-2xl mb-6">
+                {vuelveManana.subtitulo}
+              </p>
+              <p className="font-body text-white/70 leading-relaxed mb-7 max-w-2xl">
+                {vuelveManana.descripcion}
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {vuelveManana.materiales.map((material) => (
+                <div key={material.numero} className="bg-black/20 border border-white/10 p-4">
+                  <div className="flex items-start gap-4">
+                    <div className="h-10 w-10 bg-theater-orange text-theater-black flex items-center justify-center font-display font-bold shrink-0">
+                      {material.numero}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-display text-sm uppercase tracking-wider">{material.titulo}</p>
+                      <p className="font-body font-black text-white/80 text-xs leading-relaxed whitespace-pre-line">{material.descripcion}</p>
+                    </div>
+                  </div>
+                  {material.funciones?.length > 0 && (
+                    <div className="mt-4 ml-14 space-y-2" aria-label="Histórico de funciones de Vuelva mañana">
+                      {material.funciones.map((funcion) => (
+                        <div key={funcion.fecha} className="border-t border-white/10 pt-2">
+                          <span className="font-display text-xs uppercase tracking-wider text-theater-orange">
+                            {funcion.etiqueta} · {funcion.fecha}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {"image" in material && material.image && (
+                    <figure className="mt-5 overflow-hidden border border-white/10 bg-black/30">
+                      <img
+                        src={material.image}
+                        alt={material.imageAlt}
+                        className="mx-auto max-h-[520px] w-full object-contain"
+                      />
+                      <figcaption className="px-3 py-2 font-body text-[11px] text-white/50">
+                        Material de difusión · Vuelva mañana, cadáver sin turno
+                      </figcaption>
+                    </figure>
+                  )}
+                  {"tipo" in material && (material.tipo === "ensayos" || material.tipo === "fotos-ensayos") && (
+                    <div className="mt-5 border border-dashed border-theater-teal/60 bg-theater-teal/10 p-5 text-center">
+                      <Camera className="mx-auto mb-3 h-8 w-8 text-theater-teal" aria-hidden="true" />
+                      <p className="font-display text-sm uppercase tracking-wider text-white">
+                        Imágenes de ensayos
+                      </p>
+                      <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
+                        Aquí vamos a sumar las imágenes del proceso cuando estén disponibles.
+                      </p>
+                    </div>
+                  )}
+                  {"tipo" in material && material.tipo === "fotos-obra" && (
+                    <div className="mt-5 border border-dashed border-theater-orange/60 bg-theater-orange/10 p-5 text-center">
+                      <Camera className="mx-auto mb-3 h-8 w-8 text-theater-orange" aria-hidden="true" />
+                      <p className="font-display text-sm uppercase tracking-wider text-white">
+                        Fotos de la obra
+                      </p>
+                      <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
+                        Aquí vamos a compartir escenas y momentos de las funciones.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

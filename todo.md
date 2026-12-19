@@ -520,3 +520,8 @@ El poster `1_43707e70.png` responde con HTTP 200 y aparece dentro de «Difusión
 - [x] Sumar El Arremangue al hito 2026 de la línea de tiempo junto a Alicia Maravilla.
 - [x] Retirar los enlaces de Mercado Pago y dejar sólo el histórico de funciones de Alicia Maravilla.
 - [ ] Incorporar afiche, programa de mano y fotografías de El Arremangue cuando sean compartidos.
+
+
+## Vuelva mañana, cadáver sin turno
+
+Se incorporó una segunda producción dentro del Proyecto 2026, con la sinopsis aportada, el afiche de difusión, el histórico de funciones del 3 y 8 de diciembre, y espacios preparados para imágenes de ensayos y fotografías de la obra. Los materiales visuales adicionales quedan pendientes de incorporación cuando sean compartidos.
