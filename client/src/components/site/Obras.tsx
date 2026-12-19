@@ -199,31 +199,19 @@ const proyecto = {
     {
       numero: "03",
       titulo: "Funciones",
-      descripcion: "ESTRENO 17 OCT\nFunciones: 24 y 31 OCT",
+      descripcion: "HISTÓRICO DE FUNCIONES\nEstreno: 17 OCT · Funciones: 24 y 31 OCT",
       funciones: [
         {
           fecha: "17 OCT",
           etiqueta: "Estreno",
-          entradas: [
-            { cantidad: "1 entrada", url: "https://mpago.la/1g2Xp86" },
-            { cantidad: "2 entradas", url: "https://mpago.la/1G17dDh" },
-          ],
         },
         {
           fecha: "24 OCT",
           etiqueta: "Función",
-          entradas: [
-            { cantidad: "1 entrada", url: "https://mpago.la/2hg5Roj" },
-            { cantidad: "2 entradas", url: "https://mpago.la/16FGGuD" },
-          ],
         },
         {
           fecha: "31 OCT",
           etiqueta: "Función",
-          entradas: [
-            { cantidad: "1 entrada", url: "https://mpago.la/2KnJzH1" },
-            { cantidad: "2 entradas", url: "https://mpago.la/2VKUn5Y" },
-          ],
         },
       ],
     },
@@ -240,6 +228,16 @@ const proyecto = {
       descripcion: "Próximamente podrás compartir qué te pasó durante la función.",
       funciones: [],
       tipo: "comentarios",
+    },
+    {
+      numero: "06",
+      titulo: "El Arremangue",
+      descripcion: "VUELVA MAÑANA, CADÁVER SIN TURNO\n\nEl Arremangue reúne a las y los mayores de la compañía: exactores y actrices que vuelven a escena para hacer una obra.\n\nEstrenamos en 2 funciones. Las próximas serán en 2027, con fecha a confirmar.",
+      funciones: [
+        { fecha: "2 funciones", etiqueta: "Estreno" },
+        { fecha: "2027 · fecha a confirmar", etiqueta: "Próximas" },
+      ],
+      tipo: "arremangue",
     },
   ],
 };
@@ -530,25 +528,12 @@ export default function Obras() {
                     </div>
                   </div>
                   {material.funciones.length > 0 && (
-                    <div className="mt-4 ml-14 space-y-2" aria-label="Fechas de funciones y entradas">
+                    <div className="mt-4 ml-14 space-y-2" aria-label="Registro de funciones">
                       {material.funciones.map((funcion) => (
                         <div key={funcion.fecha} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-white/10 pt-2">
                           <span className="font-display text-xs uppercase tracking-wider text-theater-orange">
                             {funcion.etiqueta} · {funcion.fecha}
                           </span>
-                          <div className="flex flex-wrap gap-x-4 gap-y-1">
-                            {funcion.entradas.map((entrada) => (
-                              <a
-                                key={entrada.url}
-                                href={entrada.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-wider text-white hover:text-theater-orange transition-colors"
-                              >
-                                {entrada.cantidad} <ExternalLink className="h-3 w-3" />
-                              </a>
-                            ))}
-                          </div>
                         </div>
                       ))}
                     </div>
@@ -573,6 +558,17 @@ export default function Obras() {
                       </p>
                       <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
                         Aquí vamos a sumar las fotos de cada función cuando estén disponibles.
+                      </p>
+                    </div>
+                  )}
+                  {"tipo" in material && material.tipo === "arremangue" && (
+                    <div className="mt-5 border border-dashed border-theater-orange/60 bg-theater-orange/10 p-5 text-center">
+                      <Camera className="mx-auto mb-3 h-8 w-8 text-theater-orange" aria-hidden="true" />
+                      <p className="font-display text-sm uppercase tracking-wider text-white">
+                        Material de El Arremangue en preparación
+                      </p>
+                      <p className="mt-2 font-body text-xs leading-relaxed text-white/60">
+                        Aquí vamos a sumar el afiche, el programa de mano y las fotografías de la obra.
                       </p>
                     </div>
                   )}

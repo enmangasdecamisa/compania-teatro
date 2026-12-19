@@ -510,3 +510,13 @@ Se corrigió la causa general de los textos casi invisibles: `.text-theater-blac
 ### Resultado de la verificación
 
 El poster `1_43707e70.png` responde con HTTP 200 y aparece dentro de «Difusión». El Proyecto del año ahora incluye las cinco secciones: Ensayos, Difusión, Funciones, Fotos de funciones y Comentarios del público. La cuarta sección queda lista para incorporar fotografías reales cuando se compartan. La quinta incluye un formulario funcional durante la sesión y una lista de comentarios agregados; para que los comentarios sean persistentes y públicos entre dispositivos será necesario conectar posteriormente un backend o servicio externo de moderación. `pnpm check` y `pnpm build` finalizaron correctamente, y las vistas desktop/móvil fueron revisadas sin desbordes.
+
+
+## El Arremangue y cierre histórico de Alicia Maravilla
+
+- [x] Agregar «El Arremangue» como bloque 06 dentro del Proyecto 2026.
+- [x] Informar que reúne a exactores y actrices de la compañía y que estrenó en 2 funciones.
+- [x] Dejar las próximas funciones de 2027 con fecha a confirmar.
+- [x] Sumar El Arremangue al hito 2026 de la línea de tiempo junto a Alicia Maravilla.
+- [x] Retirar los enlaces de Mercado Pago y dejar sólo el histórico de funciones de Alicia Maravilla.
+- [ ] Incorporar afiche, programa de mano y fotografías de El Arremangue cuando sean compartidos.
